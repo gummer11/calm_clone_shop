@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 96%;
+    --foreground: 30 10% 22%;
+
+    --card: 40 30% 98%;
+    --card-foreground: 30 10% 22%;
+
+    --popover: 40 30% 98%;
+    --popover-foreground: 30 10% 22%;
+
+    --primary: 142 25% 45%;
+    --primary-foreground: 40 33% 96%;
+
+    --secondary: 30 20% 90%;
+    --secondary-foreground: 30 10% 22%;
+
+    --muted: 30 15% 92%;
+    --muted-foreground: 30 8% 52%;
+
+    --accent: 28 45% 65%;
+    --accent-foreground: 40 33% 96%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 40 33% 96%;
+
+    --border: 30 18% 88%;
+    --input: 30 18% 88%;
+    --ring: 142 25% 45%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 40 30% 97%;
+    --sidebar-foreground: 30 10% 30%;
+    --sidebar-primary: 142 25% 45%;
+    --sidebar-primary-foreground: 40 33% 96%;
+    --sidebar-accent: 30 20% 92%;
+    --sidebar-accent-foreground: 30 10% 22%;
+    --sidebar-border: 30 18% 88%;
+    --sidebar-ring: 142 25% 45%;
+
+    /* Custom tokens */
+    --hero-overlay: 30 10% 22%;
+    --badge-bg: 142 25% 92%;
+    --badge-fg: 142 30% 35%;
+    --cart-indicator: 28 45% 65%;
+    --surface-warm: 35 30% 94%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'DM Serif Display', serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .scroll-reveal {
+    animation: scroll-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; filter: blur(4px); }
+  to { opacity: 1; filter: blur(0px); }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
